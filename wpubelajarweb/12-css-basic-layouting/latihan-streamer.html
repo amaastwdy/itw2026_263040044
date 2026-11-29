@@ -1,0 +1,365 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <title>Z-Gamer | FPS Streamer</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&display=swap');
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: Inter, arial, sans-serif;
+      background: linear-gradient(135deg, #120929 0%, #1c1042 50%, #2b1463 100%);
+      color: #f1f5f9;
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    .top-banner {
+      background: linear-gradient(to right, #511c8c, #411a8d, #201c6d, #201c57);
+      color: #cad2e6;
+      text-align: center;
+      padding: 12px;
+      font-weight: bold;
+      box-shadow: 0 4px 6px rgba(235, 84, 99, 0.3);
+      text-shadow: 1px 1px 2px rgba(231, 190, 190, 0.4);
+    }
+
+    .navbar {
+      background-color:rgba(18, 9, 41, 0.75);
+      padding: 15px 50px;
+      border-bottom: 1px solid rgba(168, 85, 247, 0.25);
+      overflow: auto;
+      position: sticky;
+      top: 0;
+      z-index: 9999;
+    }
+
+    .navbar .nav-logo {
+      float: left;
+      color: #826dc0;
+      font-size: 24px;
+      text-decoration: none;
+      letter-spacing: 1px;
+      font-weight: bold;
+    }
+
+    .navbar .nav-menu {
+      float: right;
+      list-style: none;
+      margin-top: 5px;
+    }
+
+    .navbar .nav-menu li {
+      display: inline-block;
+      margin-left: 25px;
+    }
+
+    .navbar .nav-menu li a {
+      color: #cad2e6;
+      text-decoration: none;
+      font-size: 14px;
+      font-weight: bold;
+      text-transform: uppercase;
+      position: relative;
+    }
+
+    .navbar .nav-menu li a::after {
+      content: '';
+      position: absolute;
+      width: 0;
+      height: 2px;
+      left: 0;
+      bottom: -4px;
+      background-color: #152436;
+      transition: width 0.3s;
+    }
+
+    .navbar .nav-menu li a:hover::after {
+      width: 100%;
+    }
+
+    main {
+      width: 90%;
+      max-width: 1000px;
+      margin: 40px auto;
+    }
+
+    main .bio {
+      background-color: linear-gradient(145deg, rgba(46, 22, 102, 0.88), rgba(25, 13, 61, 0.92));
+      padding: 35px;
+      border-radius: 16px;
+      margin-bottom: 50px;
+      border: 1px solid rgba(192, 132, 252, 0.35);
+      box-shadow:0 20px 50px rgba(0, 0, 0, 0.45);
+    }
+
+    main .bio img {
+      float: left;
+      width: 160px;
+      height: 160px;
+      border-radius: 12px;
+      margin-right: 20px;
+      margin-bottom: 5px;
+    }
+
+    main .bio h2 {
+      margin-bottom: 15px;
+      font-size: 32px;
+      background:linear-gradient(90deg, #9333ea 0%, #c084fc 50%, #818cf8 100%);
+      background-clip: text;
+      color: transparent;
+    }
+
+    main .bio p {
+      margin-bottom: 15px;
+    }
+
+    main .card-container {
+      margin-bottom: 60px;
+      text-align: center;
+    }
+
+    main .card-container .profile-wrapper {
+      display: inline-block;
+      border: 6px solid rgba(192, 132, 252, 0.55);
+      border-radius: 24px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.45);
+      overflow: hidden;
+      position: relative;
+    }
+
+    main .card-container .profile-wrapper img {
+      width: 100%;
+      display: block;
+      max-width: 600px;
+    }
+
+    main .card-container .profile-wrapper .badge {
+      background-color: #ef4444;
+      color: white;
+      padding: 10px 20px;
+      border-radius: 10px;
+      font-weight: bold;
+      font-size: 14px;
+      position: absolute;
+      top: 25px;
+      right: 25px;
+      letter-spacing: 1px;
+      box-shadow: 0 4px 10px rgb(0 0 0 / 0.3);
+    }
+
+    main .schedule {
+      background-color: linear-gradient (145deg, rgba(46, 22, 102, 0.85), rgba(25, 13, 61, 0.92));
+      padding: 30px;
+      border: 1px dashed #c084fc;
+      margin-bottom: 60px;
+      border-radius: 12px;
+    }
+
+    :is(.schedule, .gallery) h3 {
+      margin-bottom: 20px;
+      text-align: center;
+      font-size: 24px;
+    }
+
+    main .schedule ul {
+      list-style: none;
+      text-align: center;
+    }
+
+    main .schedule ul li {
+      margin-bottom: 10px;
+      padding: 10px;
+      transition: 0.3s;
+    }
+
+    main .schedule ul li:nth-child(even) {
+      background-color:rgba(168, 85, 247, 0.14);
+      border-radius: 6px;
+    }
+
+    main .schedule ul li:hover {
+      transform: scale(1.02);
+      color: #d8b4fe;
+    }
+
+    main .schedule ul li b {
+      color: #c084fc;
+    }
+
+    main .gallery {
+      text-align: center;
+    }
+
+    main .gallery h3 {
+      text-align: left;
+      margin-bottom: 30px;
+      border-left: 6px solid #c084fc;
+      padding-left: 15px;
+    }
+
+    main .gallery .video-item {
+      display: inline-block;
+      width: 23%;
+      margin: 1%;
+      background-color:linear-gradient(160deg, rgba(46, 22, 102, 0.85), rgba(25, 13, 61, 0.95));
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid rgba(192, 132, 252, 0.3);
+      text-align: left;
+      transition: 0.3s;
+    }
+
+    main .gallery .video-item:hover {
+      box-shadow:0 10px 25px rgba(168, 85, 247, 0.35);
+      transform: translateY(-5px);
+      cursor: pointer;
+    }
+
+    main .gallery:has(.video-item:hover) .video-item:not(:hover) {
+      opacity: 0.5;
+      filter: grayscale(80%);
+    }
+
+    main .gallery .video-item img {
+      width: 100%;
+      height: 120px;
+      object-fit: cover;
+    }
+
+    main .gallery .video-item .video-info {
+      padding: 15px;
+    }
+
+    main .gallery .video-item .video-info h4 {
+      font-size: 13px;
+      margin-bottom: 8px;
+      color: #f3e8ff;
+    }
+
+    main .gallery .video-item .video-info p {
+      font-size: 11px;
+      color: #c4b5fd;
+    }
+
+    .chat-btn {
+      position: fixed;
+      bottom: 35px;
+      right: 35px;
+      width: 70px;
+      height: 70px;
+      background-color:linear-gradient(135deg, #9333ea, #6366f1);
+      color: white;
+      border-radius: 50%;
+      cursor: pointer;
+      text-decoration: none;
+      font-size: 32px;
+      text-align: center;
+      line-height: 70px;
+      box-shadow: 0 15px 30px rgba(0, 0, 0, 0.45);
+      transition: 0.3s;
+    }
+
+    .chat-btn:hover {
+      background-color: linear-gradient(135deg, #a855f7, #818cf8);
+      transform: scale(1.1);
+    }
+  </style>
+</head>
+
+<body>
+
+  <!-- Promo Banner -->
+  <div class="top-banner">
+     🎮 Robby Pantjoro — Main Game, Bikin Ketawa, Ulangi!
+  </div>
+
+  <!-- Navigation Bar -->
+  <nav class="navbar">
+    <a href="#" class="nav-logo">ROBBY PANTJORO</a>
+    <ul class="nav-menu">
+      <li><a href="#">Home</a></li>
+      <li><a href="#">Videos</a></li>
+      <li><a href="#">About</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <!-- About Section -->
+    <section class="bio">
+      <img src="assets/robby-cover.jpg" alt="Z-Gamer Profile" class="bio-img">
+      <h2>Robby Pantjoro: Kocak, Nyeleneh, Anti-Serius</h2>
+      <p>Halo gaes, kenalin saya Robby Pantjoro! Streamer yang prinsip hidupnya sederhana: menang urusan belakangan, yang penting konten tetap ngalor-ngidul dan bikin ketawa. Dari yang tadinya cuma iseng main game sambil ngomel-ngomel nggak jelas di depan monitor, sekarang malah punya markas nongkrong paling absurd bareng kalian semua.</p>
+      <p>Di sini kamu nggak bakal nemu tutorial pro-player yang bikin pusing—yang ada justru aksi konyol, *plot twist* nggak masuk akal, sampai teriakan panik pas ketemu *jumpscare*. Siapin kopi atau camilan, masuk ke *chat*, dan mari kita buang penat bareng-bareng!</p>
+    </section>
+
+    <!-- Profile Status -->
+    <section class="card-container">
+      <figure class="profile-wrapper">
+        <span class="badge">● LIVE NOW</span>
+        <img src="assets/Robby-live.jpg" alt="Main Profile Display">
+      </figure>
+    </section>
+
+    <!-- Weekly Schedule -->
+    <section class="schedule">
+      <h3>🎮 Current Streaming Schedule</h3>
+      <ul>
+        <li>Selasa: <b>20.00 - 23.00 WIB</b> (Live GTA VI)</li>
+        <li>Kamis: <b>19.30 - 21.30 WIB</b> (Main Umigle)</li>
+        <li>Jumat: <b>21.00 - Selesai</b> (Main Game Horor)</li>
+        <li>Minggu: <b>14.00 - 17.00 WIB</b> (Mabar Bareng Viewers)</li>
+      </ul>
+    </section>
+
+    <!-- Highlights Gallery -->
+    <section class="gallery">
+      <h3>Top 4 Trending Video</h3>
+
+      <figure class="video-item">
+        <img src="assets/robby-foto1.png" alt="Clip 1">
+        <figcaption class="video-info">
+          <h4>HALLOWEEN</h4>
+          <p>1.2M Views • 12 hours ago</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="assets/robby-foto2.png" alt="Clip 2">
+        <figcaption class="video-info">
+          <h4>GTA VI</h4>
+          <p>1.5M Views • 1 day ago</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="assets/robby-foto3.png" alt="Clip 3">
+        <figcaption class="video-info">
+          <h4>STRIKE!!!</h4>
+          <p>2.0M Views • 3 days ago</p>
+        </figcaption>
+      </figure>
+
+      <figure class="video-item">
+        <img src="assets/robby-foto4.png" alt="Clip 4">
+        <figcaption class="video-info">
+          <h4>STORY TELLING</h4>
+          <p>2.4M Views • 1 week ago</p>
+        </figcaption>
+      </figure>
+    </section>
+  </main>
+
+  <!-- Chat Button -->
+  <a href="#" class="chat-btn" title="Join Discord Support">💬</a>
+
+</body>
+
+</html>
